@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Test 詳解｜Week 1+2: Units 1-7 (Dec.)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E7EBEE; --card:#FDFDFC;
+  --ink:#10202F; --ink-2:#56687A; --ink-3:#7C8B99;
+  --rule:#C6D0D8; --pen:#17457E; --hl:#FFE773; --miss:#A34234;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+  --read:'Literata',Georgia,'Times New Roman',serif;
+  --han:'PingFang TC','Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--han);font-size:16px;line-height:1.75}
+:focus-visible{outline:2px solid var(--pen);outline-offset:3px;border-radius:2px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top-in{max-width:var(--maxw);margin:0 auto;padding:14px 24px 0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin:0 0 4px}
+.title{font-size:23px;font-weight:600;margin:0;line-height:1.3}
+.meta{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin:4px 0 0;letter-spacing:.04em}
+.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:12px 0 11px;margin-top:10px;border-top:1px solid var(--rule)}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.04em;border:1px solid var(--rule);background:transparent;color:var(--ink-2);padding:5px 10px;border-radius:999px;cursor:pointer;text-decoration:none;transition:border-color .15s,color .15s,background .15s}
+.chip:hover{border-color:var(--pen);color:var(--pen)}
+.chip.solid{margin-left:auto;border-color:var(--ink);color:var(--ink);font-weight:500}
+.chip.solid:hover{background:var(--ink);color:var(--card)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:28px 24px 96px;display:grid;gap:36px;grid-template-columns:minmax(0,1fr) 288px}
+@media (max-width:1020px){.wrap{grid-template-columns:minmax(0,1fr);gap:44px}}
+
+.sec{margin:0 0 48px;scroll-margin-top:136px}
+.sec-head{display:flex;align-items:baseline;gap:12px;padding-bottom:9px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink-3)}
+.sec-label{font-size:18px;font-weight:600;margin:0}
+.sec-score{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-left:auto}
+.sec-inst{font-size:13.5px;color:var(--ink-2);margin:9px 0 0}
+
+.bank{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:16px 0 0}
+@media (max-width:760px){.bank{grid-template-columns:repeat(2,1fr)}}
+.bank-i{background:var(--card);padding:8px 10px;font-family:var(--read);font-size:14.5px}
+.bank-i span{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-right:5px}
+.bank-i.used{background:#F2F5F6;color:var(--ink-3)}
+
+.passage{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink);padding:22px 26px;margin:18px 0 0;font-family:var(--read);font-size:16.5px;line-height:1.95;color:#1a2836}
+.passage p{margin:0 0 1em}
+.passage p:last-child{margin-bottom:0}
+.blank{display:inline-block;min-width:70px;text-align:center;border:0;border-bottom:1.5px solid var(--ink);font-family:var(--mono);font-size:13px;color:var(--pen);cursor:pointer;background:none;padding:0 4px;line-height:1.4}
+.blank:hover{background:rgba(23,69,126,.07)}
+.blank.filled{font-family:var(--read);font-size:16.5px;color:var(--ink);border-bottom-color:transparent;min-width:0}
+.blank sup{font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-right:2px}
+.zhbtn{display:block;margin:0 0 18px;background:var(--card);border:1px solid var(--rule);border-top:0;width:100%;text-align:left;padding:8px 26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--pen);cursor:pointer}
+.zhbtn:hover{color:var(--ink)}
+.zhbtn::after{content:' ▾'}
+.zhbtn.on::after{content:' ▴'}
+.zhbox{display:none;background:#F7F9FA;border:1px solid var(--rule);border-top:0;padding:18px 26px;margin:0 0 18px;font-size:15px;line-height:1.95;color:#22323F}
+.zhbox.on{display:block}
+.zhbox p{margin:0 0 .9em}
+.zhbox p:last-child{margin:0}
+
+.q{background:var(--card);border:1px solid var(--rule);margin:14px 0 0;scroll-margin-top:142px}
+.q-top{padding:16px 22px 14px}
+.q-tag{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.q-n{font-family:var(--mono);font-size:13px;font-weight:600}
+.q-kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.prompt{font-size:14.5px;line-height:1.85;color:var(--ink-2);margin:0 0 11px;padding-left:11px;border-left:2px solid var(--rule)}
+.stem{font-family:var(--read);font-size:16.5px;line-height:1.85;margin:0 0 13px;color:#1a2836}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:9px;font-family:var(--read);font-size:15.5px;line-height:1.6;padding:3px 0;color:#243342}
+.opt-k{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);padding-top:2px;flex:none}
+.reveal{display:block;width:100%;text-align:left;margin-top:14px;background:none;border:0;border-top:1px dashed var(--rule);padding:11px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--pen);cursor:pointer}
+.reveal:hover{color:var(--ink)}
+.reveal::after{content:' ▾'}
+.q.open .reveal::after{content:' ▴'}
+.q.open .reveal{color:var(--ink-3)}
+
+.body{display:none;border-top:1px solid var(--rule);background:#F7F9FA;padding:18px 22px 20px}
+.q.open .body{display:block}
+.ans{display:flex;align-items:baseline;gap:10px;margin:0 0 13px;flex-wrap:wrap}
+.ans-k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink-3);flex:none;padding-top:2px}
+.ans-v{font-family:var(--read);font-size:18px;font-weight:600}
+.fills{list-style:none;margin:0 0 13px;padding:0}
+.fill{display:flex;gap:11px;align-items:baseline;padding:7px 0;border-bottom:1px dotted var(--rule)}
+.fill-k{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);flex:none;width:26px}
+.fill-w{font-family:var(--read);font-size:17px;font-weight:600;flex:none}
+.fill-n{font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.zh{font-size:15px;line-height:1.85;margin:0 0 14px;color:#22323F}
+.why{font-size:14.5px;line-height:1.85;margin:0 0 4px;color:#22323F;border-top:1px solid var(--rule);padding-top:12px}
+.lines{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.line{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.line-k{font-family:var(--mono);font-size:12.5px;flex:none;width:28px;color:var(--ink-3);padding-top:2px}
+.line.right{color:var(--ink)}
+.line.right .line-k{color:var(--ink);font-weight:600}
+.line.right .line-k::after{content:'✓';display:block;font-size:12px;line-height:1.3}
+.line.wrong .line-k{color:var(--miss);opacity:.85}
+.line.wrong .line-k::after{content:'✗';display:block;font-size:12px;line-height:1.3}
+.evid{margin:15px 0 0;font-family:var(--read);font-size:14.5px;line-height:1.8;color:var(--ink-2);padding-left:13px;border-left:2px solid var(--hl)}
+.evid span{font-family:var(--han);font-size:11px;letter-spacing:.14em;color:var(--ink-3);display:block;margin-bottom:3px}
+
+.hl{background-image:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 90%,transparent 90%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size .55s cubic-bezier(.2,.75,.3,1);border-radius:1px}
+.hl.on{background-size:100% 100%}
+
+.sample{margin:15px 0 0;border:1px solid var(--rule);border-left:3px solid var(--ink);background:var(--card);padding:16px 20px}
+.sample p:not(.note-h){font-family:var(--read);font-size:15.5px;line-height:1.9;color:#1a2836;margin:0 0 1em}
+.sample p:last-child{margin-bottom:0}
+.bank.wide{grid-template-columns:1fr}
+.bank.wide .bank-i{font-size:15px;line-height:1.7;padding:10px 14px}
+.note{margin:15px 0 0;border:1px solid var(--rule);background:var(--card);padding:13px 16px}
+.note-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 9px}
+.note-i{margin:0;padding:9px 0 0;border-top:1px dotted var(--rule)}
+.note-i:first-of-type{border-top:0;padding-top:0}
+.term{font-family:var(--read);font-size:16px;font-weight:600}
+.pos{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:0 6px}
+.gloss{font-size:14.5px}
+.ex{font-family:var(--read);font-size:14px;color:var(--ink-2);line-height:1.7;margin:3px 0 0;display:block}
+.ex i{font-family:var(--han);font-style:normal;font-size:13px;color:var(--ink-3);display:block}
+
+.side{position:sticky;top:136px;align-self:start;max-height:calc(100vh - 164px);overflow:auto;padding-right:4px}
+@media (max-width:1020px){.side{position:static;max-height:none;scroll-margin-top:136px}}
+.side-h{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin:0 0 3px}
+.side-t{font-size:16px;font-weight:600;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.card-list{margin:0;padding:0;list-style:none}
+.card-item{border-bottom:1px solid var(--rule);padding:11px 0}
+.card-item a{display:block;text-decoration:none;color:inherit}
+.card-item a:hover .term{background:var(--hl)}
+.jump{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);float:right;padding-top:5px}
+.side-note{font-size:12.5px;color:var(--ink-3);line-height:1.7;margin:16px 0 0}
+.foot{max-width:var(--maxw);margin:0 auto;padding:0 24px 48px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .top,.side,.reveal,.foot,.zhbtn{display:none!important}
+  .wrap{display:block;max-width:none;padding:0}
+  .q .body{display:block!important}
+  .zhbox{display:block!important}
+  .q{break-inside:avoid;border-color:#999;margin-bottom:9pt}
+  .passage{break-inside:avoid}
+  .hl{background-size:100% 100%!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <p class="eyebrow" id="brand"></p>
+    <h1 class="title" id="examTitle"></h1>
+    <p class="meta" id="examMeta"></p>
+    <nav class="bar" id="nav"></nav>
+  </div>
+</header>
+
+<div class="wrap"><main id="main"></main><aside class="side" id="side"></aside></div>
+<p class="foot" id="foot"></p>
+
+<script>
+/* ==========================================================================
+   ①  題目與詳解全部寫在下面的 EXAM 物件裡。要改題、加題、修字，只動這裡。
+
+   section（大題）：{ id, label, score, instruction, bank?, groups: [...] }
+   group（同一篇文章的題組）：{ passage?, zh?, questions: [...] }
+       passage 裡寫 __7__ 就會變成可點的空格，數字對應題號。
+       zh 是全文中譯，會做成可展開的按鈕。
+
+   question 依題型三選一：
+     選擇題   { n, kind, stem, options:{A..D}, answer:"B", translation, explain:{A..D}, evidence?, notes? }
+     單一填答 { n, kind, stem, answerText:"prejudice", why, notes? }
+     多格填答 { n, kind, prompt, stem, answers:[{k:"①", w:"字", note:"說明"}], notes? }
+   ========================================================================== */
+const EXAM = {
+  brand: "English Digest Weekly Quiz (Class 310)",
+  title: "Reading Test 詳解｜Week 1+2: Units 1-7 (Dec.)",
+  meta: "Instructor: Howard Chang　·　範圍：ED 雜誌 Dec. Week 1+2",
+  footer: "Class 310　·　English Digest Weekly Quiz　·　Week One & Two: Units 1-7 (Dec. 1-11)",
+  sections: [
+  {
+    id:"fill", label:"一、文意選填",
+    bankWide:true,
+    bank:{A:"action", B:"ban", C:"contracts", D:"estimated", E:"fueling", F:"heating", G:"lobbied", H:"sources", I:"voted", J:"works"},
+    groups:[
+    {
+      passage:"Since May 1, 2026, people waiting at bus stops in Amsterdam no longer see ads for burgers, cheap flights, or petrol cars. Amsterdam has become the first capital city in the world to remove such advertisements from public spaces. The __1__ applies to trams, buses, bus shelters, and metro stations. In January, the city council __2__ 27 to 17 in favor of the plan. The advertising industry had __3__ against it until the last minute, but without success. Ads for the companies themselves, rather than their products, will remain legal until 2028.\n\nWhy did the city take this step? In 2015, livestock production and its supply chains accounted for a(n) __4__ 12 percent of global greenhouse gas emissions from human activities. Burning coal, oil, and gas is one of the largest __5__ of these emissions. Supporters of the ban argue that advertising does more than sell goods; it also shapes what people regard as normal. By filling the streets with pictures of cheap burgers and beach holidays, a city may be __6__ the very habits it wants its residents to change. Removing these ads sends a simple message: products that are __7__ the planet should not look like everyday treats.\n\nNot everyone is pleased, however. Advertising companies worry about losing valuable __8__ with the city, and some business owners argue that officials should not tell adults what to eat or how to travel. Others doubt that hiding ads will have much impact on meat consumption. Still, Amsterdam is not alone in taking __9__: more than 50 cities, most of them in Europe, have restricted similar advertising, and Spain may soon follow at the national level. Whether the plan __10__ or not, it has got people talking about what they see every day. The debate is far from over.",
+      zh:"自二○二六年五月一日起，在阿姆斯特丹等公車的人，再也看不到漢堡、廉價機票或汽油車的廣告。阿姆斯特丹成為全世界第一個把這類廣告從公共空間移除的首都。這項禁令適用於電車、公車、候車亭與地鐵站。一月時，市議會以二十七票對十七票通過了這項計畫。廣告業界直到最後一刻都還在遊說反對，卻沒有成功。宣傳企業本身、而非其產品的廣告，到二○二八年之前仍屬合法。\n\n這座城市為什麼要走這一步？二○一五年，畜牧生產及其供應鏈占了人類活動所排放的全球溫室氣體估計百分之十二。燃燒煤、石油與天然氣則是這些排放量最大的來源之一。支持禁令的人主張，廣告不只是在賣東西，它還形塑了人們心中「正常」的定義。當整座城市的街頭都掛滿便宜漢堡和海灘度假的照片，這座城市等於正在助長它希望居民改掉的那些習慣。把這些廣告拿掉，傳達的是一個簡單的訊息：會讓地球變熱的產品，不該看起來像是日常的小確幸。\n\n然而，並不是每個人都樂見其成。廣告公司擔心失去與市府之間有價值的合約，有些業者則主張，官員不該告訴成年人該吃什麼、該怎麼旅行。另一些人懷疑，把廣告藏起來對肉類消費不會有太大影響。儘管如此，採取行動的不只阿姆斯特丹：已有超過五十座城市限制類似的廣告，其中多數在歐洲，西班牙也可能很快在全國層級跟進。不論這項計畫有沒有效，它確實讓人們開始討論自己每天看見的東西。這場辯論還遠遠沒有結束。",
+      questions:[
+        { n:1, kind:"名詞(禁令)",
+          stem:"The ______ applies to trams, buses, bus shelters, and metro stations.",
+          answer:"B",
+          answerText:"ban",
+          translation:"這項禁令適用於電車、公車、候車亭與地鐵站。",
+          why:"定冠詞 The 後面要接單數名詞，而且這個名詞必須回指上一句的內容：Amsterdam has become the first capital city in the world to remove such advertisements from public spaces(把這類廣告從公共空間移除)。ban(禁令)正是這個措施的名稱，第二段的 Supporters of the ban 也再次用了同一個字。",
+          notes:[{term:"ban", pos:"n./vt.", gloss:"禁令；a ban on sth 對…的禁令；vt. 禁止(ban sb from V-ing)；apply to sth 適用於。", ex:"The city introduced a ban on single-use plastics.", exZh:"這座城市推出了一次性塑膠禁令。"}]
+        },
+        { n:2, kind:"動詞(表決)",
+          stem:"In January, the city council ______ 27 to 17 in favor of the plan.",
+          answer:"I",
+          answerText:"voted",
+          translation:"一月時，市議會以二十七票對十七票通過了這項計畫。",
+          why:"主詞是 the city council(市議會)，而 27 to 17(二十七比十七)是票數，in favor of the plan(贊成這項計畫)則說明表決結果。vote 當動詞正是「投票、表決」，時間副詞 In January 要求用過去式 voted。",
+          notes:[{term:"vote", pos:"vi./n.", gloss:"投票、表決；vote for／against sth；vote 25 to 10 以二十五比十表決；in favor of 贊成。", ex:"The committee voted 9 to 4 in favor of the proposal.", exZh:"委員會以九比四通過了這項提案。"}]
+        },
+        { n:3, kind:"動詞(遊說)",
+          stem:"The advertising industry had ______ against it until the last minute, but without success.",
+          answer:"G",
+          answerText:"lobbied",
+          translation:"廣告業界直到最後一刻都還在遊說反對，卻沒有成功。",
+          why:"had ______ 是過去完成式，需要過去分詞；主詞是 The advertising industry(廣告業界)，後面接 against it(反對這項計畫)。lobby against sth 就是「遊說反對某事」，而 but without success(卻沒有成功)也呼應前一句議會仍然通過了計畫。",
+          notes:[{term:"lobby", pos:"vi./vt./n.", gloss:"遊說；lobby for／against sth；n. 遊說團體；大廳；名詞 lobbyist 遊說者。", ex:"Farmers lobbied hard against the new tax.", exZh:"農民強力遊說反對這項新稅。"}]
+        },
+        { n:4, kind:"過去分詞(估計的)",
+          stem:"In 2015, livestock production and its supply chains accounted for a(n) ______ 12 percent of global greenhouse gas emissions from human activities.",
+          answer:"D",
+          answerText:"estimated",
+          translation:"二○一五年，畜牧生產及其供應鏈占了人類活動所排放的全球溫室氣體估計百分之十二。",
+          why:"空格夾在 a(n) 與數字 12 percent 之間，要填一個修飾數字的字。an estimated + 數字 是固定用法，意思是「估計有…」，用來表示這個數據是推估值而非精確統計。",
+          notes:[{term:"estimated", pos:"adj.", gloss:"估計的；an estimated 12 percent／an estimated 3 million people；動詞 estimate；名詞 estimate 估計值。", ex:"An estimated 20,000 people attended the rally.", exZh:"估計有兩萬人參加了這場集會。"}]
+        },
+        { n:5, kind:"名詞(來源)",
+          stem:"Burning coal, oil, and gas is one of the largest ______ of these emissions.",
+          answer:"H",
+          answerText:"sources",
+          translation:"燃燒煤、石油與天然氣則是這些排放量最大的來源之一。",
+          why:"one of the largest ______ 的句型中，one of 後面必須接複數名詞。燃燒化石燃料是溫室氣體「從何而來」，所以是 sources(來源)。",
+          notes:[{term:"source", pos:"n.", gloss:"來源、出處；a source of energy／income；sources of emissions 排放來源；at source 從源頭。", ex:"Traffic is the main source of noise in this area.", exZh:"交通是這一帶噪音的主要來源。"}]
+        },
+        { n:6, kind:"現在分詞(助長)",
+          stem:"By filling the streets with pictures of cheap burgers and beach holidays, a city may be ______ the very habits it wants its residents to change.",
+          answer:"E",
+          answerText:"fueling",
+          translation:"當整座城市的街頭都掛滿便宜漢堡和海灘度假的照片，這座城市等於正在助長它希望居民改掉的那些習慣。",
+          why:"may be ______ 是進行式，需要現在分詞，後面直接接受詞 the very habits(正是那些習慣)。fuel 當動詞是「為…加油、助長」，正好形成諷刺：城市一邊想改變居民的習慣，一邊卻在替這些習慣添柴火。",
+          notes:[{term:"fuel", pos:"vt./n.", gloss:"助長、火上加油(fuel inflation／demand)；n. 燃料；the very + 名詞 正是那個…(加強語氣)。", ex:"The rumors only fueled public anger.", exZh:"這些謠言只是讓民眾更加憤怒。"}]
+        },
+        { n:7, kind:"現在分詞(使變熱)",
+          stem:"Removing these ads sends a simple message: products that are ______ the planet should not look like everyday treats.",
+          answer:"F",
+          answerText:"heating",
+          translation:"把這些廣告拿掉，傳達的是一個簡單的訊息：會讓地球變熱的產品，不該看起來像是日常的小確幸。",
+          why:"關係子句 that are ______ the planet 需要現在分詞構成進行式，受詞是 the planet(地球)。全段談的是溫室氣體與暖化，所以是 heating(使…變熱)。注意這裡不能再用 fueling，因為第 6 題已經用掉，而且 fuel the planet 語意也不通。",
+          notes:[{term:"heat", pos:"vt./n.", gloss:"使變熱；heat the planet 使地球暖化；n. 熱、熱度；global heating 全球暖化(= global warming)。", ex:"Cutting emissions is the only way to stop heating the planet.", exZh:"減少排放是唯一能阻止地球繼續變熱的辦法。"}]
+        },
+        { n:8, kind:"名詞(合約)",
+          stem:"Advertising companies worry about losing valuable ______ with the city, and some business owners argue that officials should not tell adults what to eat or how to travel.",
+          answer:"C",
+          answerText:"contracts",
+          translation:"廣告公司擔心失去與市府之間有價值的合約。",
+          why:"losing valuable ______ with the city 需要一個可以「失去」、又能用 valuable 形容、而且是 with the city(與市府簽訂)的複數名詞。廣告公司在意的是生意，所以是 contracts(合約)。",
+          notes:[{term:"contract", pos:"n./vt.", gloss:"合約；sign／win／lose a contract；vt. 感染(contract a disease)、收縮；形容詞 contractual。", ex:"The firm lost a major contract with the government.", exZh:"這家公司失去了一紙與政府的重要合約。"}]
+        },
+        { n:9, kind:"名詞(行動)",
+          stem:"Still, Amsterdam is not alone in taking ______: more than 50 cities, most of them in Europe, have restricted similar advertising, and Spain may soon follow at the national level.",
+          answer:"A",
+          answerText:"action",
+          translation:"儘管如此，採取行動的不只阿姆斯特丹：已有超過五十座城市限制類似的廣告。",
+          why:"take ______ 要填一個能和 take 搭配的名詞，而冒號後舉的例子是其他城市也 have restricted similar advertising(限制了類似廣告)。take action 就是「採取行動」，固定用法不加冠詞。",
+          notes:[{term:"take action", pos:"phr.", gloss:"採取行動；take action against sth；be not alone in V-ing 不是唯一做某事的人。", ex:"The government must take action before it is too late.", exZh:"政府必須在來不及之前採取行動。"}]
+        },
+        { n:10, kind:"動詞(奏效)",
+          stem:"Whether the plan ______ or not, it has got people talking about what they see every day.",
+          answer:"J",
+          answerText:"works",
+          translation:"不論這項計畫有沒有效，它確實讓人們開始討論自己每天看見的東西。",
+          why:"Whether...or not 的子句需要一個動詞，主詞是 the plan(這項計畫)，第三人稱單數所以用 works。work 在這裡不是「工作」，而是「奏效、行得通」，正好呼應上一句的 Others doubt that hiding ads will have much impact(有人懷疑成效)。",
+          notes:[{term:"work", pos:"vi.", gloss:"奏效、行得通(The plan worked.)；運作(The lift isn't working.)；work out 結果順利、算出。", ex:"Let's try it and see if it works.", exZh:"我們試試看行不行得通。"}]
+        },
+      ]
+    },
+    ]
+  },
+  {
+    id:"cloze", label:"二、綜合測驗",
+    groups:[
+    {
+      passage:"Few birds have risen to fame as swiftly as the shima-enaga, a long-tailed tit that, within Japan, lives only in Hokkaido. Once familiar mainly to birdwatchers, the so-called “snow fairy” has been thrust into the national __11__ over the past decade, and its round white face now appears on postcards and countless souvenirs. Scientists suspect that part of its irresistible appeal lies in what is known as the “baby schema,” a set of features described by zoologist Konrad Lorenz. Round faces, large eyes, and small noses, Lorenz argued, __12__ a protective instinct in adults, which is why babies and puppies are so hard to resist. Measured against this standard, the shima-enaga scores remarkably well. Its head merges seamlessly into a round body, and __13__, making it look less like a bird than a living cotton ball.\n\nYet the features that make the bird so cuddly are, in fact, a matter of survival. Its fluffy appearance is one of several __14__ that help it survive harsh winters. Weighing only about ten grams, the bird loses body heat far faster than larger animals do. To __15__ what little warmth it has, it fluffs up its feathers, trapping a layer of air against its skin. At night, flock members line up shoulder to shoulder on a branch and snuggle together, sharing body heat until dawn. __16__ these strategies, a bird this small would hardly survive a single Hokkaido night.\n\nIts social life is just as remarkable as its survival skills. As winter gives way to spring, the flocks __17__ break apart, with pairs drifting off over several weeks to build their nests. These nests are small masterpieces, woven from moss and spider silk and lined with as many as 2,000 feathers. When a pair’s nesting attempt fails, the birds may __18__ instead of starting over on their own. Such “helpers” greatly improve the chicks’ chances of survival, a reminder that the snow fairy owes its success not merely to its looks but to teamwork.",
+      zh:"很少有鳥像島圓鳥這樣迅速走紅。這種長尾山雀在日本境內只棲息於北海道。過去主要只有賞鳥人熟悉牠，這隻所謂的「雪精靈」在過去十年間被推到了全國的聚光燈下，牠圓圓的白臉如今出現在明信片和數不清的紀念品上。科學家推測，牠那股令人無法抗拒的吸引力，有一部分來自所謂的「幼體圖式」，也就是動物學家勞倫茲所描述的一組特徵。勞倫茲主張，圓臉、大眼睛和小鼻子會激發成年人的保護本能，這也是為什麼嬰兒和小狗讓人難以抗拒。用這個標準來衡量，島圓鳥的得分高得驚人。牠的頭與圓滾滾的身體毫無接縫地融在一起，而牠小小的喙在雪白的臉上幾乎看不見，讓牠看起來與其說是鳥，不如說是一顆會動的棉花球。\n\n然而，讓這隻鳥如此惹人憐愛的特徵，其實都是為了活下去。牠蓬鬆的外表，是幫助牠熬過嚴冬的幾項適應之一。這隻鳥體重只有大約十公克，體溫流失的速度遠比大型動物快。為了留住僅有的一點暖意，牠會把羽毛蓬起來，在皮膚周圍鎖住一層空氣。到了夜裡，群體成員會在枝頭上肩並肩排成一列、彼此依偎，共享體溫直到天亮。要是沒有這些策略，這麼小的一隻鳥恐怕連北海道的一個夜晚都撐不過去。\n\n牠的社會生活和牠的生存本領一樣了不起。隨著冬去春來，鳥群會逐漸散開，一對對在數週之間陸續離群去築巢。這些鳥巢是小小的傑作，用苔蘚與蜘蛛絲編成，內裡鋪上多達兩千根羽毛。當一對鳥築巢繁殖失敗時，牠們可能去幫忙照顧附近親戚的雛鳥，而不是自己從頭再來一次。這些「幫手」大幅提高了雛鳥存活的機會，也提醒我們：雪精靈的成功，靠的不只是外表，還有團隊合作。",
+      questions:[
+        { n:11, kind:"名詞(聚光燈)",
+          stem:"Once familiar mainly to birdwatchers, the so-called “snow fairy” has been thrust into the national ______ over the past decade, and its round white face now appears on postcards and countless souvenirs.",
+          options:{A:"conventions 慣例、習俗；大會", B:"formula 公式、方程式", C:"reputation 名聲、評價", D:"spotlight (大眾的)注目焦點、聚光燈"},
+          answer:"D",
+          answerText:"spotlight",
+          translation:"過去主要只有賞鳥人熟悉牠，這隻所謂的「雪精靈」在過去十年間被推到了全國的聚光燈下，牠圓圓的白臉如今出現在明信片和數不清的紀念品上。",
+          explain:{
+            D:"✔ be thrust into the spotlight 是固定說法，意思是「被推上鎂光燈前」。句首的 Once familiar mainly to birdwatchers(過去只有賞鳥人熟悉)與後面 appears on postcards and countless souvenirs(出現在明信片與無數紀念品上)形成由冷門到爆紅的對比。",
+            A:"✘ convention 是慣例或大型會議，不與 be thrust into 搭配，也無法表達知名度。",
+            B:"✘ formula 是公式或配方，和走紅完全無關。",
+            C:"✘ reputation 雖然也與名聲有關，但英文說 gain a reputation，不說 be thrust into the reputation，搭配就不對。"
+          },
+          notes:[{term:"spotlight", pos:"n.", gloss:"(大眾的)注目焦點；be thrust／pushed into the spotlight 被推上鎂光燈前；in the spotlight 備受矚目；steal the spotlight 搶鋒頭。", ex:"The young singer was suddenly thrust into the spotlight.", exZh:"這位年輕歌手突然被推到了聚光燈下。"}]
+        },
+        { n:12, kind:"動詞(激發)",
+          stem:"Round faces, large eyes, and small noses, Lorenz argued, ______ a protective instinct in adults, which is why babies and puppies are so hard to resist.",
+          options:{A:"adjust 調整、適應", B:"entrust 委託、託付", C:"recruit 招募", D:"stimulate 激發、刺激"},
+          answer:"D",
+          answerText:"stimulate",
+          translation:"勞倫茲主張，圓臉、大眼睛和小鼻子會激發成年人的保護本能，這也是為什麼嬰兒和小狗讓人難以抗拒。",
+          explain:{
+            D:"✔ 空格的受詞是 a protective instinct(保護本能)，而 which is why babies and puppies are so hard to resist(這就是嬰兒與小狗讓人難以抗拒的原因)說明這些特徵會「引發」某種反應。stimulate 正是激發某種感受或反應。",
+            A:"✘ adjust 是調整，受詞應該是可以被調校的東西(adjust the volume)，不會調整本能。",
+            B:"✘ entrust 的句型是 entrust sb with sth 或 entrust sth to sb，與本句結構不合。",
+            C:"✘ recruit 是招募人員(recruit volunteers)，不能以「本能」為受詞。"
+          },
+          notes:[{term:"stimulate", pos:"vt.", gloss:"激發、刺激(stimulate interest／demand／growth)；名詞 stimulus(複數 stimuli)刺激；形容詞 stimulating 有啟發性的。", ex:"Bright colors stimulate a baby's attention.", exZh:"鮮豔的顏色會吸引嬰兒的注意。"}]
+        },
+        { n:13, kind:"語意推論(外型描述)",
+          stem:"Its head merges seamlessly into a round body, and ______, making it look less like a bird than a living cotton ball.",
+          options:{A:"a long tail makes it look larger than it really is 長長的尾巴讓牠看起來比實際更大", B:"sharp claws give it a fierce expression 銳利的爪子讓牠有兇狠的表情", C:"its tiny beak is barely visible against a snow-white face 牠小小的喙在雪白的臉上幾乎看不見", D:"the color of its feathers changes with the seasons 牠羽毛的顏色會隨季節改變"},
+          answer:"C",
+          answerText:"its tiny beak is barely visible against a snow-white face",
+          translation:"牠的頭與圓滾滾的身體毫無接縫地融在一起，而牠小小的喙在雪白的臉上幾乎看不見，讓牠看起來與其說是鳥，不如說是一顆會動的棉花球。",
+          explain:{
+            C:"✔ 結論句 making it look less like a bird than a living cotton ball(看起來不像鳥，更像一顆會動的棉花球)要求前面列出的特徵都在「消除鳥的特徵」。頭與身體融成一團，再加上看不見喙，整隻鳥就只剩一個球形。此外上一段的評分標準 small noses(小鼻子)也正好對應。",
+            A:"✘ 看起來更大與「棉花球」的小巧可愛無關，而且文中強調的是圓，不是大。",
+            B:"✘ a fierce expression(兇狠的表情)與 cuddly(惹人憐愛)、baby schema 的可愛訴求完全相反。",
+            D:"✘ 羽毛隨季節變色是另一回事，無法支持「看起來像棉花球」這個結論，文中也沒有提到。"
+          },
+          notes:[{term:"less A than B", pos:"phr.", gloss:"與其說是A，不如說是B；It is less a question of money than of time. 另見 merge into 融入、seamlessly 無縫地。", ex:"He is less a teacher than a coach.", exZh:"與其說他是老師，不如說他是教練。"}]
+        },
+        { n:14, kind:"名詞(適應特徵)",
+          stem:"Its fluffy appearance is one of several ______ that help it survive harsh winters.",
+          options:{A:"adaptations 適應(環境的特徵或行為)", B:"earnings 收入、盈餘", C:"outcomes 結果、後果", D:"substitutes 替代品"},
+          answer:"A",
+          answerText:"adaptations",
+          translation:"牠蓬鬆的外表，是幫助牠熬過嚴冬的幾項適應之一。",
+          explain:{
+            A:"✔ one of several ______ that help it survive harsh winters(幫助牠熬過嚴冬的幾項…之一)說明這些是生存用的特徵，而整段接著列舉蓬羽、依偎等策略。adaptation 在生物學上正是「適應(的特徵)」。",
+            B:"✘ earnings 是收入所得，與鳥類的生存機制無關。",
+            C:"✘ outcomes 是結果，但蓬鬆的外表是幫助生存的「手段」，不是生存帶來的結果，因果方向相反。",
+            D:"✘ substitutes 是替代品，文中沒有任何東西被取代。"
+          },
+          notes:[{term:"adaptation", pos:"n.", gloss:"適應(的特徵)；改編(a film adaptation)；動詞 adapt(adapt to sth 適應)；形容詞 adaptive。", ex:"Thick fur is an adaptation to extreme cold.", exZh:"厚厚的毛皮是對極寒的一種適應。"}]
+        },
+        { n:15, kind:"動詞(保住)",
+          stem:"To ______ what little warmth it has, it fluffs up its feathers, trapping a layer of air against its skin.",
+          options:{A:"display 展示、顯示", B:"process 處理、加工", C:"retain 保留、留住", D:"uncover 揭開、發現"},
+          answer:"C",
+          answerText:"retain",
+          translation:"為了留住僅有的一點暖意，牠會把羽毛蓬起來，在皮膚周圍鎖住一層空氣。",
+          explain:{
+            C:"✔ 受詞是 what little warmth it has(牠僅有的那一點暖意)，而方法是 trapping a layer of air against its skin(在皮膚旁鎖住一層空氣)，目的顯然是不讓熱跑掉。retain heat／warmth／water 是固定搭配。",
+            A:"✘ display 是展示給人看，但保暖不是為了表演。",
+            B:"✘ process 是加工處理(process data／food)，熱量不是被加工的對象。",
+            D:"✘ uncover 是揭開、發現，與把熱「留住」的方向相反。"
+          },
+          notes:[{term:"retain", pos:"vt.", gloss:"保留、留住(retain heat／moisture／one's title)；名詞 retention；what little + N 僅有的那一點…。", ex:"Thick walls help the house retain heat in winter.", exZh:"厚牆讓這棟房子在冬天能留住熱氣。"}]
+        },
+        { n:16, kind:"句型(與現在事實相反的倒裝假設)",
+          stem:"______ these strategies, a bird this small would hardly survive a single Hokkaido night.",
+          options:{A:"Were it not for 要不是有(與現在事實相反)", B:"Had it not been for 要不是當時有(與過去事實相反)", C:"If it were not 若不是(句型不完整)", D:"Unless it were 除非是(句型不合)"},
+          answer:"A",
+          answerText:"Were it not for",
+          translation:"要是沒有這些策略，這麼小的一隻鳥恐怕連北海道的一個夜晚都撐不過去。",
+          explain:{
+            A:"✔ 主句是 would hardly survive(助動詞 + 原形動詞)，屬於與現在事實相反的假設。對應的條件句是 If it were not for these strategies，省略 if 倒裝後就是 Were it not for these strategies。",
+            B:"✘ Had it not been for 是與過去事實相反的假設，主句必須搭配 would have survived，與句中的 would hardly survive 時態不符。",
+            C:"✘ If it were not 後面必須接 for 才能構成「要不是有…」，少了 for 就不成句。",
+            D:"✘ Unless it were 不是這個句型的用法，unless 也不能這樣接名詞片語。"
+          },
+          notes:[{term:"Were it not for...", pos:"phr.", gloss:"要不是有…(與現在事實相反)；過去用 Had it not been for...；兩者都可還原成 If it were not for／If it had not been for。", ex:"Were it not for your help, I would still be lost.", exZh:"要不是有你幫忙，我現在還迷路著。"}]
+        },
+        { n:17, kind:"副詞(逐漸地)",
+          stem:"As winter gives way to spring, the flocks ______ break apart, with pairs drifting off over several weeks to build their nests.",
+          options:{A:"abruptly 突然地", B:"gradually 逐漸地", C:"publicly 公開地", D:"skillfully 熟練地"},
+          answer:"B",
+          answerText:"gradually",
+          translation:"隨著冬去春來，鳥群會逐漸散開，一對對在數週之間陸續離群去築巢。",
+          explain:{
+            B:"✔ with 結構裡的 over several weeks(在好幾週之間)是關鍵的時間線索，而 drifting off(慢慢飄散離開)也帶著緩慢的意味。gradually 正好。",
+            A:"✘ abruptly 是突然地，與 over several weeks 的漫長過程直接矛盾。",
+            C:"✘ publicly 是公開地，鳥群散開與公開與否無關。",
+            D:"✘ skillfully 是熟練地，用來形容技巧，但散開不是一項需要技巧的動作。"
+          },
+          notes:[{term:"give way to", pos:"phr.", gloss:"讓位給、被…取代(Winter gives way to spring.)；break apart 散開；drift off 飄離、不知不覺睡著。", ex:"Her anger gradually gave way to sadness.", exZh:"她的憤怒漸漸轉為悲傷。"}]
+        },
+        { n:18, kind:"語意推論(幫手行為)",
+          stem:"When a pair’s nesting attempt fails, the birds may ______ instead of starting over on their own.",
+          options:{A:"leave the area and build a new nest elsewhere 離開這個地區，到別處築新巢", B:"help raise the chicks of a relative nearby 幫忙照顧附近親戚的雛鳥", C:"steal eggs from other pairs 從其他配對那裡偷蛋", D:"give up breeding and live alone 放棄繁殖，獨自生活"},
+          answer:"B",
+          answerText:"help raise the chicks of a relative nearby",
+          translation:"當一對鳥築巢繁殖失敗時，牠們可能去幫忙照顧附近親戚的雛鳥，而不是自己從頭再來一次。",
+          explain:{
+            B:"✔ 下一句直接給了答案：Such “helpers” greatly improve the chicks' chances of survival(這些「幫手」大幅提高了雛鳥的存活機會)，而且結論是 teamwork(團隊合作)。instead of starting over on their own(而不是自己從頭再來)也呼應「去幫別人」。",
+            A:"✘ 到別處築新巢等於還是自己重來一次，與 instead of starting over on their own 衝突，也解釋不了 helpers 這個詞。",
+            C:"✘ 偷蛋是傷害同類的行為，與下一句提高雛鳥存活率、強調合作的結論完全相反。",
+            D:"✘ 獨自生活無法產生 helpers，也無法改善任何雛鳥的存活機會。"
+          },
+          notes:[{term:"start over", pos:"phr. v.", gloss:"重新開始、從頭再來；on one's own 獨力地；raise chicks 養育雛鳥；a reminder that... 提醒我們…。", ex:"After the fire, the family had to start over.", exZh:"那場火災之後，這家人必須從頭來過。"}]
+        },
+      ]
+    },
+    {
+      passage:"Tipping, once associated with restaurants, hotels, and taxis, has found a profitable new home on livestreaming platforms. Since viewers can watch creators for free, every gift is, in theory, __19__: nobody is forced to pay a single cent. In practice, however, platforms are carefully designed to make giving feel natural, even irresistible. Each gift sets off a flashy animation, and __20__ small the amount, the donor’s name appears on screen for thousands to see. Streamers, meanwhile, rarely keep the full value of what they receive. Most platforms require them to __21__ a considerable share of every gift, sometimes as much as half, to the company.\n\nWhy, then, do fans keep paying? Part of the answer lies in what psychologists call a “parasocial relationship,” a one-sided bond in which a fan feels close to someone who barely knows the fan exists. Because streamers chat with viewers in real time and share personal experiences, __22__. A gift then becomes a way to step out of the crowd: attaching a name to a donation turns an anonymous face into someone the streamer greets personally. Of course, a gift does not __23__ a reply, but it greatly improves the odds, especially in chat rooms crowded with thousands of messages.\n\nPlatforms have also learned to turn generosity into a contest. In “PK battles,” for instance, two streamers face off for a few minutes, and whoever __24__ is declared the winner. Desperate to see their favorite come out on top, fans often pour money in during the final seconds. Some keep sending gifts long after they meant to stop, lest they __25__ their place in the rankings that display each donor’s status. Young users, who may not realize how quickly the costs of virtual gifts can add up, are especially at risk. In 2022, Chinese regulators banned minors from sending virtual gifts altogether, a(n) __26__ that other countries are now watching closely. Tipping is healthiest when it remains affordable and based on genuine appreciation rather than pressure.",
+      zh:"小費過去讓人想到的是餐廳、飯店和計程車，如今卻在直播平台上找到了一個很賺錢的新家。既然觀眾可以免費觀看創作者的內容，理論上每一筆禮物都是自願的：沒有人被迫掏出任何一毛錢。然而在實際操作上，平台經過精心設計，讓「送禮」這件事顯得理所當然，甚至讓人難以抗拒。每一份禮物都會觸發華麗的動畫，而且無論金額多小，打賞者的名字都會出現在螢幕上，讓成千上萬人看見。另一方面，實況主很少能拿到所收禮物的全額。大多數平台要求他們把每份禮物相當大的一部分交給公司，有時甚至高達一半。\n\n那麼，粉絲為什麼還一直付錢？答案有一部分在於心理學家所說的「擬社會關係」，也就是一種單向的連結：粉絲覺得自己和某個人很親近，而對方幾乎不知道這位粉絲的存在。由於實況主會即時和觀眾聊天、分享私人經驗，許多粉絲漸漸覺得自己是在和一位好朋友聊天。於是，一份禮物就成了從人群中站出來的方式：在打賞上附上名字，能把一張沒有名字的臉變成實況主會親自打招呼的人。當然，送禮並不保證會得到回應，但確實大幅提高了機率，在擠滿數千則訊息的聊天室裡尤其如此。\n\n平台也學會把慷慨變成一場比賽。舉例來說，在「PK 對戰」中，兩位實況主會對決幾分鐘，在時間結束前拿到最多點數的人就被宣告獲勝。粉絲急著想看自己支持的人勝出，往往在最後幾秒鐘砸下大筆金錢。有些人早就打算收手，卻還是繼續送禮，唯恐失去自己在排行榜上的位置，而那份排行榜會顯示每位打賞者的地位。年輕使用者尤其危險，因為他們可能沒意識到虛擬禮物的花費累積得有多快。二○二二年，中國監管單位全面禁止未成年人贈送虛擬禮物，這項措施如今受到其他國家密切關注。小費最健康的狀態，是負擔得起、而且出於真心的欣賞，而不是出於壓力。",
+      questions:[
+        { n:19, kind:"形容詞(自願的)",
+          stem:"Since viewers can watch creators for free, every gift is, in theory, ______: nobody is forced to pay a single cent.",
+          options:{A:"affordable 負擔得起的", B:"institutional 制度上的、機構的", C:"respectable 體面的、可敬的", D:"voluntary 自願的"},
+          answer:"D",
+          answerText:"voluntary",
+          translation:"既然觀眾可以免費觀看創作者的內容，理論上每一筆禮物都是自願的：沒有人被迫掏出任何一毛錢。",
+          explain:{
+            D:"✔ 冒號後直接解釋：nobody is forced to pay a single cent(沒有人被迫付出任何一毛錢)，正是「出於自願」的定義。而 in theory(理論上)也預告了下一句的 In practice, however...(但實際上…)。",
+            A:"✘ affordable 是價格負擔得起，但冒號後談的是「有沒有被強迫」，不是貴不貴。這個字出現在全文最後一句，是很容易混淆的干擾項。",
+            B:"✘ institutional 是制度上的，與個人要不要付錢無關。",
+            C:"✘ respectable 是體面可敬的，用來形容人或行為的評價，無法被 nobody is forced to pay 所解釋。"
+          },
+          notes:[{term:"voluntary", pos:"adj.", gloss:"自願的(voluntary work 志工服務)；副詞 voluntarily；名詞 volunteer 志工；反義 compulsory 強制的。", ex:"Taking part in the survey is entirely voluntary.", exZh:"參與這項調查完全出於自願。"}]
+        },
+        { n:20, kind:"連接詞(無論多麼)",
+          stem:"Each gift sets off a flashy animation, and ______ small the amount, the donor’s name appears on screen for thousands to see.",
+          options:{A:"although 雖然", B:"however 無論多麼", C:"no matter 不管(需加 how)", D:"whatever 無論什麼"},
+          answer:"B",
+          answerText:"however",
+          translation:"每一份禮物都會觸發華麗的動畫，而且無論金額多小，打賞者的名字都會出現在螢幕上，讓成千上萬人看見。",
+          explain:{
+            B:"✔ however + 形容詞 + 主詞 + 動詞 是讓步句型，意思是「無論多麼…」。這裡 small 是形容詞，後面接 the amount(金額)，整句就是「無論金額多小」。",
+            A:"✘ although 後面要接完整子句(although the amount is small)，不能直接接形容詞 small。",
+            C:"✘ no matter 必須與疑問詞連用，要寫成 no matter how small，少了 how 就不成立。",
+            D:"✘ whatever 用來修飾名詞或單獨當代名詞(whatever the cost)，不能修飾形容詞 small。"
+          },
+          notes:[{term:"however + adj. + S + V", pos:"conj.", gloss:"無論多麼…；= no matter how + adj.；同類：whatever、whoever、wherever 引導讓步子句。", ex:"However hard he tried, he could not open the jar.", exZh:"不管他多努力，就是打不開那個罐子。"}]
+        },
+        { n:21, kind:"動詞(交出)",
+          stem:"Most platforms require them to ______ a considerable share of every gift, sometimes as much as half, to the company.",
+          options:{A:"adopt 採用、收養", B:"endure 忍受", C:"reveal 揭露", D:"surrender 交出、讓與"},
+          answer:"D",
+          answerText:"surrender",
+          translation:"大多數平台要求他們把每份禮物相當大的一部分交給公司，有時甚至高達一半。",
+          explain:{
+            D:"✔ 句尾的 to the company(給公司)要求一個能接 to 的「交付」動詞，而 a considerable share of every gift(每份禮物相當大的一部分)是被交出去的東西。surrender sth to sb 正是「把某物交給某人」。",
+            A:"✘ adopt 是採用方法或收養，不能接 to the company 表示交付。",
+            B:"✘ endure 是忍受痛苦或處境，受詞不會是「分成」。",
+            C:"✘ reveal 是揭露資訊，雖然可接 to sb，但平台要的是錢，不是把抽成比例公布出來。"
+          },
+          notes:[{term:"surrender", pos:"vt./vi.", gloss:"交出、讓與(surrender sth to sb)；投降(surrender to the police)；n. 投降；a considerable share 相當大的一部分。", ex:"He had to surrender his passport to the officer.", exZh:"他必須把護照交給那位官員。"}]
+        },
+        { n:22, kind:"語意推論(擬社會關係)",
+          stem:"Because streamers chat with viewers in real time and share personal experiences, ______.",
+          options:{A:"many fans come to feel they are chatting with a close friend 許多粉絲漸漸覺得自己是在和一位好朋友聊天", B:"viewers soon grow tired of watching the same faces 觀眾很快就看膩了同樣的面孔", C:"few fans can tell whether a stream is live or recorded 很少有粉絲分得出直播是現場還是錄播", D:"streamers rarely remember who is watching 實況主很少記得是誰在看"},
+          answer:"A",
+          answerText:"many fans come to feel they are chatting with a close friend",
+          translation:"由於實況主會即時和觀眾聊天、分享私人經驗，許多粉絲漸漸覺得自己是在和一位好朋友聊天。",
+          explain:{
+            A:"✔ 這句是在說明前一句的 parasocial relationship(擬社會關係)：a one-sided bond in which a fan feels close to someone who barely knows the fan exists(粉絲覺得和某人很親近，對方卻幾乎不知道他的存在)。Because 子句的即時聊天與分享私事，正是讓粉絲產生「像朋友」錯覺的原因。",
+            B:"✘ 看膩同樣的面孔與 Because 子句的親近感方向相反，也無法引出後面 A gift then becomes a way to step out of the crowd(送禮成了從人群中站出來的方式)。",
+            C:"✘ 分不出直播或錄播是技術層面的問題，與擬社會關係的定義無關。",
+            D:"✘ 實況主記不記得觀眾，講的是對方那一端；但本句的因果重點在於粉絲這一端產生了什麼感覺。"
+          },
+          notes:[{term:"parasocial relationship", pos:"n.", gloss:"擬社會關係：粉絲單方面覺得與公眾人物親近的一種連結；one-sided adj. 單方面的；in real time 即時。", ex:"Fans often form parasocial relationships with streamers.", exZh:"粉絲常會對實況主產生擬社會關係。"}]
+        },
+        { n:23, kind:"動詞(保證)",
+          stem:"Of course, a gift does not ______ a reply, but it greatly improves the odds, especially in chat rooms crowded with thousands of messages.",
+          options:{A:"approve 批准、同意", B:"guarantee 保證", C:"promote 推廣、促進", D:"restrict 限制"},
+          answer:"B",
+          answerText:"guarantee",
+          translation:"當然，送禮並不保證會得到回應，但確實大幅提高了機率，在擠滿數千則訊息的聊天室裡尤其如此。",
+          explain:{
+            B:"✔ but 後面的 it greatly improves the odds(大幅提高了機率)是關鍵對比：不能打包票，但機會變大。guarantee 正是「保證一定會」，與 improve the odds 形成「必然」與「機率」的對照。",
+            A:"✘ approve 是批准某項申請或提案，a reply(回應)不是需要批准的東西。",
+            C:"✘ promote 是推廣或升遷，promote a reply 語意不通。",
+            D:"✘ restrict 是限制，方向與 improves the odds 相反。"
+          },
+          notes:[{term:"guarantee", pos:"vt./n.", gloss:"保證；guarantee (sb) sth／guarantee that...；n. 保證、保固；improve the odds 提高機率。", ex:"Hard work does not guarantee success, but it helps.", exZh:"努力不保證成功，但會有幫助。"}]
+        },
+        { n:24, kind:"語意推論(對戰規則)",
+          stem:"In “PK battles,” for instance, two streamers face off for a few minutes, and whoever ______ is declared the winner.",
+          options:{A:"draws more viewers into the chat 把更多觀眾吸引進聊天室", B:"tells the funnier jokes 講出比較好笑的笑話", C:"earns the most points before time runs out 在時間結束前拿到最多點數", D:"streams for a longer period 直播時間比較久"},
+          answer:"C",
+          answerText:"earns the most points before time runs out",
+          translation:"舉例來說，在「PK 對戰」中，兩位實況主會對決幾分鐘，在時間結束前拿到最多點數的人就被宣告獲勝。",
+          explain:{
+            C:"✔ 下一句說 fans often pour money in during the final seconds(粉絲常在最後幾秒砸錢)，可見勝負是由「限時內累積的點數」決定，而點數來自打賞。face off for a few minutes(對決幾分鐘)也呼應 before time runs out(在時間結束前)。",
+            A:"✘ 若比的是觀眾人數，粉絲在最後幾秒砸錢就沒有意義了，與下一句的行為對不上。",
+            B:"✘ 笑話好不好笑無法客觀計分，也和「把慷慨變成一場比賽」的主旨無關。",
+            D:"✘ 比誰播得久與 face off for a few minutes(只對決幾分鐘)直接矛盾。"
+          },
+          notes:[{term:"face off", pos:"phr. v.", gloss:"對決、正面交鋒；run out (時間)用完；be declared the winner 被宣告獲勝；come out on top 勝出。", ex:"The two teams will face off in the final.", exZh:"這兩隊將在決賽中對決。"}]
+        },
+        { n:25, kind:"句型(以免…的假設語氣)",
+          stem:"Some keep sending gifts long after they meant to stop, lest they ______ their place in the rankings that display each donor’s status.",
+          options:{A:"lose (原形動詞)失去", B:"lost (過去式)失去", C:"will lose (未來式)將失去", D:"are losing (進行式)正在失去"},
+          answer:"A",
+          answerText:"lose",
+          translation:"有些人早就打算收手，卻還是繼續送禮，唯恐失去自己在排行榜上的位置，而那份排行榜會顯示每位打賞者的地位。",
+          explain:{
+            A:"✔ lest 引導的子句要用假設語氣：lest + S + (should) + 原形動詞。這裡省略了 should，所以直接用原形 lose。",
+            B:"✘ lost 是過去式，lest 子句不使用一般時態的變化。",
+            C:"✘ will lose 同樣不能用在 lest 子句裡，即使語意上指向未來也不行。",
+            D:"✘ are losing 是現在進行式，一樣違反 lest 後接原形動詞的規則。"
+          },
+          notes:[{term:"lest", pos:"conj.", gloss:"唯恐、以免；lest + S + (should) + 原形 V；同義 for fear that、in case；long after 在…很久之後。", ex:"She wrote it down lest she forget the address.", exZh:"她把地址寫下來，以免忘記。"}]
+        },
+        { n:26, kind:"名詞(措施)",
+          stem:"In 2022, Chinese regulators banned minors from sending virtual gifts altogether, a(n) ______ that other countries are now watching closely.",
+          options:{A:"commentary 評論、解說", B:"infringement 侵權", C:"measure 措施、手段", D:"statistic 統計數據"},
+          answer:"C",
+          answerText:"measure",
+          translation:"二○二二年，中國監管單位全面禁止未成年人贈送虛擬禮物，這項措施如今受到其他國家密切關注。",
+          explain:{
+            C:"✔ 空格所在的是同位語，回指前面整件事：banned minors from sending virtual gifts altogether(全面禁止未成年人送虛擬禮物)。這是政府採取的做法，所以是 measure(措施)，常見 take measures to V。",
+            A:"✘ commentary 是評論或解說，但禁令是一項行動，不是對某事的評論。",
+            B:"✘ infringement 是侵權行為，這裡並沒有誰侵犯了誰的權利。",
+            D:"✘ statistic 是一筆統計數據，但這句講的是政策，不是數字。"
+          },
+          notes:[{term:"measure", pos:"n./vt.", gloss:"措施(take measures to V／a safety measure)；vt. 測量；regulator n. 監管機關；minor n. 未成年人。", ex:"The government introduced new measures to curb speeding.", exZh:"政府推出新措施來遏止超速。"}]
+        },
+      ]
+    },
+    {
+      passage:"Anyone who has watched a puppy snatch a sock, dash away, and glance back over its shoulder has probably wondered whether animals can be mischievous on purpose. For decades, however, the __27__ view among scientists was that humor, like language, belonged to humans alone. A study published by researchers at UCLA in 2024 has made that view much harder to defend. After analyzing hours of footage, the team found that chimpanzees, bonobos, gorillas, and orangutans all teased one another, poking a companion, pulling its hair, or blocking its path when it least expected it. Crucially, the teasers often paused to study their target’s face, which suggests that __28__. If the target ignored them, they frequently repeated the trick or tried something bolder. Unlike a real fight, though, such teasing rarely __29__ into open aggression.\n\nLaughter itself may be far older than our species. Acoustic analyses show that the breathy pant apes make when tickled and human laughter share a common origin, which suggests that the roots of laughter __30__ our own species. Even rats seem to join in. When tickled, they produce high-pitched chirps resembling giggles, a result that has since been __31__ by labs in several countries, making it one of the most reliable findings in the field. Their mood, however, matters a great deal. Rats tickled on a brightly lit, raised platform, for example, __32__, much as a nervous child is hard to make giggle.\n\nNone of this proves that animals share our sense of humor. It is one thing for an ape to enjoy a friend’s startled jump; it is __33__ to understand why the trick is funny, let alone invent a new one. Human humor requires complex thinking: we must grasp what others believe and anticipate how they will react. Playful teasing may nevertheless form the __34__ on which human humor was later built. If so, the next time your dog runs off with your sock, it may be sharing a joke that is millions of years old.",
+      zh:"任何看過小狗叼走襪子、飛奔離開、再回頭瞄你一眼的人，大概都想過：動物會不會是故意在調皮搗蛋？然而數十年來，科學界的主流看法一直是，幽默就像語言一樣，是人類獨有的。加州大學洛杉磯分校的研究團隊在二○二四年發表的一項研究，讓這個看法變得難以維持。在分析了數小時的影像之後，團隊發現黑猩猩、巴諾布猿、大猩猩和紅毛猩猩全都會互相逗弄：戳同伴一下、拉牠的毛，或趁牠最沒防備的時候擋住牠的去路。關鍵在於，逗弄者常會停下來觀察對方臉上的反應，這顯示這些猿類在意自己的行為造成了什麼效果。如果對方不理牠們，牠們往往會再玩一次，或試點更大膽的。不過，和真正的打架不同，這類逗弄很少會越界演變成公然的攻擊。\n\n笑這件事本身，可能比我們這個物種古老得多。聲學分析顯示，猿類被搔癢時發出的喘息聲與人類的笑聲有共同的起源，這意味著笑的根源超出了我們自己的物種。就連老鼠似乎也加入了這個行列。被搔癢時，牠們會發出類似咯咯笑的高頻叫聲，而這個結果後來被好幾個國家的實驗室重現，使它成為這個領域最可靠的發現之一。不過，牠們的心情影響很大。舉例來說，在明亮燈光下、架高平台上被搔癢的老鼠，發出的叫聲就比平常少得多，就像緊張的孩子很難被逗笑一樣。\n\n這一切都還不能證明動物和我們有相同的幽默感。猿類享受朋友被嚇一跳的模樣是一回事，理解這個惡作劇為什麼好笑、甚至自己發明一個新的，則完全是另一回事。人類的幽默需要複雜的思考：我們必須掌握別人心裡相信什麼，並預測他們會如何反應。即便如此，愛玩的逗弄或許正是人類幽默後來得以建立的基礎。如果真是這樣，下次你的狗叼著你的襪子跑掉時，牠也許正在分享一個已有數百萬年歷史的玩笑。",
+      questions:[
+        { n:27, kind:"形容詞(主流的)",
+          stem:"For decades, however, the ______ view among scientists was that humor, like language, belonged to humans alone.",
+          options:{A:"consequential 重大的、有後果的", B:"extraordinary 非凡的", C:"prevailing 普遍的、主流的", D:"unauthorized 未經授權的"},
+          answer:"C",
+          answerText:"prevailing",
+          translation:"然而數十年來，科學界的主流看法一直是，幽默就像語言一樣，是人類獨有的。",
+          explain:{
+            C:"✔ For decades(數十年來)加上 among scientists(在科學家之間)，說明這是長期以來多數人接受的看法；下一句 has made that view much harder to defend(讓這個看法難以維持)也顯示它原本是站得住腳的主流。prevailing view 就是「主流看法」。",
+            A:"✘ consequential 是「影響重大的」，強調後果，無法說明這個看法有多普遍。",
+            B:"✘ extraordinary 是非凡、不尋常的，但這個看法在當時一點也不特別，反而是常識。",
+            D:"✘ unauthorized 是未經授權的，用於文件或行為，與學界看法無關。"
+          },
+          notes:[{term:"prevailing", pos:"adj.", gloss:"主流的、盛行的(the prevailing view／prevailing winds 盛行風)；動詞 prevail 盛行、獲勝；名詞 prevalence。", ex:"The prevailing mood in the office was one of relief.", exZh:"辦公室裡瀰漫的氣氛是鬆了一口氣。"}]
+        },
+        { n:28, kind:"語意推論(逗弄者的觀察)",
+          stem:"Crucially, the teasers often paused to study their target’s face, which suggests that ______.",
+          options:{A:"the apes cared about the effect their actions had 這些猿類在意自己的行為造成了什麼效果", B:"fear of revenge kept them on guard 害怕被報復使牠們保持警戒", C:"members of their own group were hard to recognize 牠們很難認出自己群體裡的成員", D:"strangers made better targets than friends 陌生的個體比朋友更適合當逗弄目標"},
+          answer:"A",
+          answerText:"the apes cared about the effect their actions had",
+          translation:"關鍵在於，逗弄者常會停下來觀察對方臉上的反應，這顯示這些猿類在意自己的行為造成了什麼效果。",
+          explain:{
+            A:"✔ paused to study their target's face(停下來研究對方的表情)本身就是在確認效果，而下一句 If the target ignored them, they frequently repeated the trick or tried something bolder(對方不理就再玩一次或玩更大)更證明牠們要的就是反應。",
+            B:"✘ 若是怕被報復，牠們應該會收手，而不是 tried something bolder(試更大膽的)。",
+            C:"✘ 認不認得出同伴與「觀察對方的表情」無關，文中也沒有任何相關線索。",
+            D:"✘ 文中說的是 teased one another(彼此互相逗弄)，對象是同伴，不是陌生個體。"
+          },
+          notes:[{term:"crucially", pos:"adv.", gloss:"關鍵的是(用來標示最重要的一點)；形容詞 crucial；pause to V 停下來做某事；care about 在意。", ex:"Crucially, the witness never saw the driver's face.", exZh:"關鍵在於，這位目擊者從未看見駕駛的臉。"}]
+        },
+        { n:29, kind:"片語(越界)",
+          stem:"Unlike a real fight, though, such teasing rarely ______ into open aggression.",
+          options:{A:"adds up 累積起來、加總", B:"crosses the line 越界、超出分寸", C:"faces off 對決、正面交鋒", D:"lines up 排隊"},
+          answer:"B",
+          answerText:"crosses the line",
+          translation:"不過，和真正的打架不同，這類逗弄很少會越界演變成公然的攻擊。",
+          explain:{
+            B:"✔ Unlike a real fight(和真正的打架不同)與 open aggression(公然的攻擊)把分界點畫了出來：逗弄玩歸玩，很少真的變成打架。cross the line into sth 正是「越過界線變成…」。",
+            A:"✘ add up 是數字累積(The costs add up.)，不能接 into open aggression。",
+            C:"✘ face off 是兩方對決，主詞應該是雙方當事者，而不是 such teasing(這種逗弄行為)。",
+            D:"✘ line up 是排隊，與衝突升溫的語意完全無關。"
+          },
+          notes:[{term:"cross the line", pos:"phr.", gloss:"越界、做得太過分；cross the line into sth 越界變成…；open aggression 公然的攻擊。", ex:"Teasing is fine until it crosses the line into bullying.", exZh:"開玩笑沒關係，但越界變成霸凌就不行了。"}]
+        },
+        { n:30, kind:"片語動詞(超出範圍)",
+          stem:"Acoustic analyses show that the breathy pant apes make when tickled and human laughter share a common origin, which suggests that the roots of laughter ______ our own species.",
+          options:{A:"account for 占(比例)；解釋", B:"extend beyond 超出…的範圍", C:"lie in 在於", D:"rely on 依賴"},
+          answer:"B",
+          answerText:"extend beyond",
+          translation:"聲學分析顯示，猿類被搔癢時發出的喘息聲與人類的笑聲有共同的起源，這意味著笑的根源超出了我們自己的物種。",
+          explain:{
+            B:"✔ 前半句說猿類的喘息聲與人類的笑聲 share a common origin(有共同起源)，推論自然是笑的根源不只限於人類。extend beyond sth 就是「超出…的範圍」，也呼應段首的 Laughter itself may be far older than our species(笑可能比我們這個物種古老得多)。",
+            A:"✘ account for 是占比例或解釋原因，接 our own species 語意不通。",
+            C:"✘ lie in 是「在於」，填入會變成「笑的根源在於人類」，與共同起源的推論正好相反。",
+            D:"✘ rely on 是依賴，根源不會「依賴」某個物種。"
+          },
+          notes:[{term:"extend beyond", pos:"phr. v.", gloss:"超出…的範圍；The problem extends beyond this city. 另見 share a common origin 有共同起源、acoustic adj. 聲學的。", ex:"Her influence extends far beyond her own field.", exZh:"她的影響力遠遠超出了自己的領域。"}]
+        },
+        { n:31, kind:"動詞(重現實驗結果)",
+          stem:"When tickled, they produce high-pitched chirps resembling giggles, a result that has since been ______ by labs in several countries, making it one of the most reliable findings in the field.",
+          options:{A:"concluded 做出結論", B:"executed 執行、處決", C:"predicted 預測", D:"replicated 複製、重現(實驗結果)"},
+          answer:"D",
+          answerText:"replicated",
+          translation:"被搔癢時，牠們會發出類似咯咯笑的高頻叫聲，而這個結果後來被好幾個國家的實驗室重現，使它成為這個領域最可靠的發現之一。",
+          explain:{
+            D:"✔ by labs in several countries(由好幾個國家的實驗室)加上 one of the most reliable findings(最可靠的發現之一)，說的正是科學上的「可重現性」：別的團隊照著做也得到同樣結果。replicate a result／study 是科學寫作的固定用語。",
+            A:"✘ be concluded by labs 語意不通；結論是研究者下的，而且下結論並不能證明結果可靠。",
+            B:"✘ execute 是執行計畫或處決，不用於實驗結果。",
+            C:"✘ predict 是事前預測，但這裡講的是事後被其他實驗室重新驗證。"
+          },
+          notes:[{term:"replicate", pos:"vt.", gloss:"複製、重現(replicate a study／result)；名詞 replication；形容詞 reliable 可靠的；finding n. 研究發現。", ex:"Other teams failed to replicate the original result.", exZh:"其他團隊無法重現原本的結果。"}]
+        },
+        { n:32, kind:"語意推論(情緒影響反應)",
+          stem:"Rats tickled on a brightly lit, raised platform, for example, ______, much as a nervous child is hard to make giggle.",
+          options:{A:"laugh even louder to calm themselves 笑得更大聲來讓自己冷靜下來", B:"start tickling one another instead 反而開始互相搔癢", C:"quickly forget who tickled them 很快就忘記是誰搔了牠們癢", D:"produce far fewer chirps than usual 發出的叫聲比平常少得多"},
+          answer:"D",
+          answerText:"produce far fewer chirps than usual",
+          translation:"舉例來說，在明亮燈光下、架高平台上被搔癢的老鼠，發出的叫聲就比平常少得多，就像緊張的孩子很難被逗笑一樣。",
+          explain:{
+            D:"✔ 句尾的類比 much as a nervous child is hard to make giggle(就像緊張的孩子很難被逗笑)決定了答案的方向：緊張時反應會變少。前一句 Their mood, however, matters a great deal(牠們的心情影響很大)也先鋪好了伏筆，而明亮燈光與架高平台正是讓老鼠不安的情境。",
+            A:"✘ 笑得更大聲與「很難被逗笑」的類比完全相反。",
+            B:"✘ 互相搔癢是新的行為，與心情影響反應強弱的論點無關。",
+            C:"✘ 記不記得是誰搔的，與叫聲多寡這個可量測的反應無關，文中也沒提到記憶。"
+          },
+          notes:[{term:"much as", pos:"conj.", gloss:"就像…一樣(表類比)；也可表讓步(Much as I like it, I can't afford it.)；brightly lit 燈光明亮的；raised platform 架高的平台。", ex:"He avoided the topic, much as a child avoids a sore tooth.", exZh:"他避開這個話題，就像小孩避開痛牙一樣。"}]
+        },
+        { n:33, kind:"句型(一回事與另一回事)",
+          stem:"It is one thing for an ape to enjoy a friend’s startled jump; it is ______ to understand why the trick is funny, let alone invent a new one.",
+          options:{A:"quite another 完全是另一回事", B:"the other (兩者中的)另一個", C:"one another 互相(彼此)", D:"each other 互相(彼此)"},
+          answer:"A",
+          answerText:"quite another",
+          translation:"猿類享受朋友被嚇一跳的模樣是一回事，理解這個惡作劇為什麼好笑、甚至自己發明一個新的，則完全是另一回事。",
+          explain:{
+            A:"✔ It is one thing to V...; it is quite another to V... 是固定句型，意思是「做某事是一回事，做另一件事則完全是另一回事」，用來強調兩者難度天差地別。分號前已經出現 one thing，答案自然是 quite another。",
+            B:"✘ the other 用於兩個特定事物中的另一個(one...the other)，但這個句型固定搭配 another，而且 the other 不能單獨接不定詞當補語。",
+            C:"✘ one another 是「彼此」，是受詞用的代名詞，不能當主詞補語。",
+            D:"✘ each other 同樣是「彼此」，用法與 one another 相同，句型不合。"
+          },
+          notes:[{term:"It is one thing...; it is quite another...", pos:"phr.", gloss:"…是一回事，…則完全是另一回事；let alone 更別說(用於否定或對比之後)。", ex:"It is one thing to plan a trip; it is quite another to pay for it.", exZh:"計畫一趟旅行是一回事，付錢又完全是另一回事。"}]
+        },
+        { n:34, kind:"名詞(基礎)",
+          stem:"Playful teasing may nevertheless form the ______ on which human humor was later built.",
+          options:{A:"barrier 障礙、屏障", B:"circulation 流通、循環", C:"foundation 基礎、根基", D:"independence 獨立"},
+          answer:"C",
+          answerText:"foundation",
+          translation:"即便如此，愛玩的逗弄或許正是人類幽默後來得以建立的基礎。",
+          explain:{
+            C:"✔ 關係子句 on which human humor was later built(人類幽默後來建立於其上)是最直接的線索：能讓東西「蓋在上面」的只有基礎。form the foundation 正是「構成基礎」。",
+            A:"✘ barrier 是障礙，若逗弄是障礙，人類幽默就無法建立在它之上，語意矛盾。",
+            B:"✘ circulation 是流通或發行量，與 built on 的建築比喻搭不上。",
+            D:"✘ independence 是獨立，無法用 on which...was built 這個結構來描述。"
+          },
+          notes:[{term:"foundation", pos:"n.", gloss:"基礎、根基；lay the foundation for sth 為…奠定基礎；基金會(a charitable foundation)；動詞 found 創立。", ex:"These early lessons laid the foundation for her career.", exZh:"這些早期的課程為她的事業奠定了基礎。"}]
+        },
+      ]
+    },
+    ]
+  },
+  {
+    id:"read", label:"三、閱讀測驗",
+    groups:[
+    {
+      passage:"Sunlight is a spectrum of colors, each with a unique energy level. Blue light, with its shorter wavelengths, packs a powerful punch. Interestingly, it can also dominate “white light,” meaning our eyes absorb more blue light than others. While sunlight reigns supreme as the blue light source, screens like computers and phones add to the mix. Though weaker than the sun, concerns arise due to our close proximity and extended viewing times. Research even suggests children’s eyes are more susceptible to blue light from these devices.\n\n__35__ It acts as a natural energizer, boosting our alertness, memory, and mood. It’s also crucial for regulating our circadian rhythm, the internal clock that governs our sleep-wake cycle. Soaking up blue light during the day keeps this rhythm in sync, while excessive exposure at night throws it off, leading to sleep problems and daytime fatigue. Additionally, insufficient blue light exposure, particularly in children, might hinder proper eye development and vision, potentially contributing to the rise of nearsightedness.\n\nHowever, the story of blue light takes a darker turn when we consider its potential downsides. As blue light penetrates our eyes, it passes through the cornea and lens before reaching the retina. Early research suggests that excessive exposure can lead to digital eye strain, characterized by sore, irritated eyes and difficulty focusing. Even more concerning are studies that link prolonged blue light exposure to damaged retinal cells, potentially leading to vision problems like age-related macular degeneration and even an increased risk of blindness.\n\nSo, is blue light friend or foe? It’s a double-edged sword. While it offers some health benefits, overexposure can pose a threat to our vision. The key lies in achieving balance. Embrace the invigorating effects of blue light during the day, but as the sun sets, dim the screens and prioritize sleep. After all, healthy eyes are essential for experiencing the world in all its vibrant colors.\n\n[113級雙語班入學考]",
+      zh:"陽光是由多種顏色組成的光譜，每種顏色都有獨特的能量等級。藍光的波長較短，威力十足。有趣的是，它也能在「白光」中占主導地位，也就是說我們的眼睛吸收的藍光比其他顏色更多。雖然陽光是藍光最主要的來源，電腦和手機之類的螢幕也在其中添了一筆。螢幕的藍光雖然比太陽弱，但由於我們離得很近、看的時間又長，仍然引發了疑慮。研究甚至指出，兒童的眼睛對這些裝置發出的藍光更為敏感。\n\n不過，這裡有個令人意外的另一面：藍光並不全然是壞東西。它就像天然的提神劑，能提升我們的警覺性、記憶力和心情。它對調節我們的生理時鐘也很關鍵，那是掌管睡眠與清醒週期的體內時鐘。白天多接收藍光能讓這個節律保持同步，夜間過度曝露則會打亂它，造成睡眠問題與白天的疲倦。此外，藍光接收不足，尤其是在兒童身上，可能妨礙眼睛與視力的正常發育，有可能助長近視的增加。\n\n然而，當我們考慮藍光可能的壞處時，故事就轉向比較黑暗的一面。藍光穿透我們的眼睛時，會先經過角膜與水晶體，才抵達視網膜。初步研究指出，過度曝露可能導致數位眼睛疲勞，症狀包括眼睛痠痛、發炎與難以對焦。更令人憂心的是，有研究把長期曝露於藍光與視網膜細胞受損連在一起，可能導致老年性黃斑部病變之類的視力問題，甚至提高失明的風險。\n\n那麼，藍光究竟是朋友還是敵人？它是一把雙面刃。它雖然帶來一些健康上的好處，過度曝露卻可能對我們的視力構成威脅。關鍵在於取得平衡。白天盡情享受藍光帶來的提神效果，但太陽下山之後，就把螢幕調暗，把睡眠擺在第一位。畢竟，健康的雙眼，才是我們體驗這個繽紛世界的根本。",
+      questions:[
+        { n:35, kind:"句子填空(段落銜接)",
+          stem:"There is a sentence missing from the second paragraph. Which of the following sentences should be inserted to complete this paragraph?",
+          options:{A:"Therefore, limiting screen time is crucial for maintaining healthy eyes. 因此，限制螢幕使用時間對維持眼睛健康至關重要。", B:"But here’s the surprising flip side: blue light isn’t entirely villainous. 不過，這裡有個令人意外的另一面：藍光並不全然是壞東西。", C:"Studies suggest children’s eyes are more sensitive to blue light compared to adults. 研究指出，和成人相比，兒童的眼睛對藍光更敏感。", D:"Blue light exposure is highest during the midday hours. 藍光的曝露量在正午時段最高。"},
+          answer:"B",
+          answerText:"But here’s the surprising flip side: blue light isn’t entirely villainous.",
+          translation:"第二段缺了一個句子。下列哪一句應該填入以完成該段？",
+          explain:{
+            B:"✔ 空格是第二段的第一句，必須同時承接上下文。第一段結尾談的是 concerns(疑慮)，第二段接下來卻一路講好處：a natural energizer(天然提神劑)、boosting our alertness, memory, and mood(提升警覺、記憶與心情)。(B) 的 the surprising flip side(令人意外的另一面)與 isn't entirely villainous(並不全然是壞東西)正好完成這個轉折，而下一句開頭的 It 也順勢指回 blue light。",
+            A:"✘ Therefore 表示承接前文做出結論，但第二段接下來講的是藍光的好處，若先說「要限制螢幕時間」就自相矛盾；這個論點其實屬於第三段之後。",
+            C:"✘ 這句幾乎是第一段最後一句 Research even suggests children's eyes are more susceptible to blue light 的重複，放在第二段開頭既重複又帶不出後面的正面內容。",
+            D:"✘ 正午曝露量最高是一項與全文無關的新資訊，文中從未討論一天之中的時段分布，也無法銜接後面的提神效果。"
+          },
+          evidence:"It acts as a natural energizer, boosting our alertness, memory, and mood.",
+          notes:[{term:"flip side", pos:"n.", gloss:"另一面、反面(the flip side of sth)；villainous adj. 像壞人的、邪惡的；double-edged sword 雙面刃。", ex:"The flip side of fame is a complete loss of privacy.", exZh:"名氣的另一面是徹底失去隱私。"}]
+        },
+        { n:36, kind:"圖表題(找出不能填入的選項)",
+          prompt:"圖表說明：一條由左至右的箭頭，左端標示 Not Enough(不足)、右端標示 Too Much(過量)，中間寫著 Blue Light。上方兩個方框指向中間的適量區，分別寫著 Promotes alertness, memory, and mood 與 Regulates the internal clock that governs the sleep-wake cycle；下方兩個方框指向右側的 Too Much 區，其中一個寫著 Leads to digital eyestrain, damaged retinal cells, and risk of blindness，另一個就是本題的空格 (36)。",
+          stem:"Based on the passage, which of the following can NOT be filled in the blank in the graph below?",
+          options:{A:"Results in sore or irritated eyes. 導致眼睛痠痛或發炎。", B:"Contributes to daytime fatigue. 造成白天的疲倦。", C:"Gives rise to the difficulty of focusing. 引起難以對焦的問題。", D:"Causes the increase in nearsightedness. 造成近視的增加。"},
+          answer:"D",
+          answerText:"Causes the increase in nearsightedness.",
+          translation:"根據本文，下列哪一項不能填入下方圖表中的空格？",
+          explain:{
+            D:"✔ 空格位在圖表右側的 Too Much(過量)那一端，所以要填「藍光過量」造成的後果。但文中談到近視時說的是 insufficient blue light exposure, particularly in children, might hinder proper eye development and vision, potentially contributing to the rise of nearsightedness(藍光接收「不足」才可能助長近視)，那是左端 Not Enough 的結果，因此唯獨這一項不能放進來。",
+            A:"✘ 這一項可以填入。第三段寫 digital eye strain, characterized by sore, irritated eyes(數位眼睛疲勞，症狀包括眼睛痠痛發炎)，屬於過量造成的後果。",
+            B:"✘ 這一項也可以填入。第二段寫 excessive exposure at night throws it off, leading to sleep problems and daytime fatigue(夜間過度曝露會打亂生理時鐘，造成睡眠問題與白天疲倦)。",
+            C:"✘ 這一項同樣可以填入。第三段的 digital eye strain 除了痠痛發炎，也包含 difficulty focusing(難以對焦)。"
+          },
+          evidence:"Additionally, insufficient blue light exposure, particularly in children, might hinder proper eye development and vision, potentially contributing to the rise of nearsightedness.",
+          notes:[{term:"insufficient", pos:"adj.", gloss:"不足的(反義 sufficient／excessive 過量的)；nearsightedness n. 近視；eyestrain n. 眼睛疲勞；hinder vt. 妨礙。", ex:"Insufficient sleep affects both memory and mood.", exZh:"睡眠不足會同時影響記憶力與情緒。"}]
+        },
+        { n:37, kind:"圖片題(眼球構造)",
+          prompt:"圖片說明：一張眼球的剖面圖，中間偏前方以文字標出 Lens(水晶體)，後方標出 Macula(黃斑部)，而星號(★)標在眼球最前端、位於水晶體前方的那一層透明組織。",
+          stem:"According to the description of the passage, which of the following refers to the part in the picture on the right that is marked with a star?",
+          options:{A:"cornea 角膜", B:"sync 同步(非眼球部位)", C:"retina 視網膜", D:"circadian 晝夜節律的(非眼球部位)"},
+          answer:"A",
+          answerText:"cornea",
+          translation:"根據本文的描述，下列何者指的是右圖中以星號標示的部位？",
+          explain:{
+            A:"✔ 第三段把光線行進的順序寫得很清楚：it passes through the cornea and lens before reaching the retina(先經過角膜與水晶體，才抵達視網膜)。星號標在圖中 Lens 的前方，依照這個順序，位於水晶體之前的就是 cornea(角膜)。",
+            B:"✘ sync 出現在 keeps this rhythm in sync(讓節律保持同步)，是談生理時鐘的用字，根本不是眼球的構造。",
+            C:"✘ retina(視網膜)在光線行進順序的最後一站，位於眼球後方，與星號所在的最前端位置相反；圖中後方標示的 Macula(黃斑部)就在視網膜上。",
+            D:"✘ circadian 是形容詞，出現在 circadian rhythm(晝夜節律)，同樣與眼球構造無關，而且詞性也不能單獨指稱一個部位。"
+          },
+          evidence:"As blue light penetrates our eyes, it passes through the cornea and lens before reaching the retina.",
+          notes:[{term:"cornea", pos:"n.", gloss:"角膜(眼球最前端的透明組織)；lens 水晶體；retina 視網膜；macula 黃斑部；penetrate vt. 穿透。", ex:"Light enters the eye through the cornea.", exZh:"光線經由角膜進入眼睛。"}]
+        },
+      ]
+    },
+    ]
+  },
+  ]
+};
+
+/* ==========================================================================
+   ②  以下為程式碼，一般情況不需要修改。
+   ========================================================================== */
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const wordOf = q => q.options ? q.options[q.answer] : (q.answerText || '');
+const allQ = [];
+EXAM.sections.forEach(s => s.groups.forEach(g => g.questions.forEach(q => { q.__sid = s.id; allQ.push(q); })));
+const findQ = (n, sid) => allQ.find(q => String(q.n) === String(n) && (sid == null || q.__sid === sid));
+
+document.getElementById('brand').textContent = EXAM.brand;
+document.getElementById('examTitle').textContent = EXAM.title;
+document.getElementById('examMeta').textContent = EXAM.meta;
+
+let noteCount = 0;
+allQ.forEach(q => noteCount += (q.notes || []).length);
+
+const nav = document.getElementById('nav');
+EXAM.sections.forEach(s => {
+  const a = document.createElement('a');
+  a.className = 'chip'; a.href = '#sec-' + s.id; a.textContent = s.label.replace(/^[一二三四五六]、/, m => m);
+  nav.appendChild(a);
+});
+const noteChip = document.createElement('a');
+noteChip.className = 'chip'; noteChip.href = '#side'; noteChip.textContent = '重點表 ' + noteCount;
+nav.appendChild(noteChip);
+const toggleAll = document.createElement('button');
+toggleAll.className = 'chip solid'; toggleAll.textContent = '全部展開';
+nav.appendChild(toggleAll);
+
+function renderPassage(g, i, sid) {
+  let html = esc(g.passage);
+  g.questions.forEach(q => {
+    if (!q.evidence) return;
+    const t = esc(q.evidence);
+    if (html.includes(t)) html = html.replace(t, `<span class="hl ev" data-ev="${q.n}">${t}</span>`);
+  });
+  html = html.replace(/__(\d+)__/g, (m, n) =>
+    `<button class="blank" data-blank="${n}" aria-label="第 ${n} 題空格">${n}</button>`);
+  const body = '<div class="passage">' +
+    html.split(/\n{2,}/).map(p => '<p>' + p.replace(/\n/g, ' ') + '</p>').join('') + '</div>';
+  if (!g.zh) return body;
+  const id = sid + '-' + i;
+  return body +
+    `<button class="zhbtn" data-zh="${id}">全文中譯</button>` +
+    `<div class="zhbox" id="zh-${id}">` +
+      g.zh.split(/\n{2,}/).map(p => '<p>' + esc(p).replace(/\n/g, ' ') + '</p>').join('') +
+    '</div>';
+}
+
+function renderQ(q) {
+  const parts = [];
+  if (q.options) {
+    const ks = Object.keys(q.options);
+    parts.push('<div class="opts">' + ks.map(k =>
+      `<div class="opt"><span class="opt-k">(${k})</span><span>${esc(q.options[k])}</span></div>`).join('') + '</div>');
+  }
+  const head = `<div class="q-tag"><span class="q-n">${String(q.n).padStart(2,'0')}</span><span class="q-kind">${esc(q.kind || '')}</span></div>` +
+    (q.prompt ? `<p class="prompt">${esc(q.prompt)}</p>` : '') +
+    (q.stem ? `<p class="stem">${esc(q.stem).replace(/\n/g,'<br>')}</p>` : '');
+
+  let ans = '';
+  if (q.answers) {
+    ans = '<ul class="fills">' + q.answers.map(a =>
+      `<li class="fill"><span class="fill-k">${esc(a.k)}</span><span class="fill-w hl" data-ansmulti>${esc(a.w)}</span><span class="fill-n">${esc(a.note || '')}</span></li>`).join('') + '</ul>';
+  } else {
+    const label = q.options ? `(${q.answer}) ${esc(wordOf(q))}` :
+      (q.answer ? `(${q.answer}) ${esc(q.answerText)}` : esc(q.answerText));
+    ans = `<p class="ans"><span class="ans-k">答案</span><span class="ans-v hl" data-ans="${q.n}">${label}</span></p>`;
+  }
+
+  let expl = '';
+  if (q.explain) {
+    expl = '<ul class="lines">' + Object.keys(q.options).map(k => {
+      const right = q.multi ? q.multi.includes(k) : k === q.answer;
+      return `<li class="line ${right ? 'right' : 'wrong'}"><span class="line-k">(${k})</span><span>${esc(q.explain[k] || '')}</span></li>`;
+    }).join('') + '</ul>';
+  }
+  const why = q.why ? `<p class="why">${esc(q.why)}</p>` : '';
+  const sample = q.sample ? `<div class="sample"><p class="note-h">參考範文</p>` +
+    q.sample.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g,' ')}</p>`).join('') + '</div>' : '';
+  const evid = q.evidence ? `<p class="evid"><span>文中依據</span>${esc(q.evidence)}</p>` : '';
+  const notes = (q.notes || []).length ? `<div class="note"><p class="note-h">重點整理</p>` +
+    q.notes.map(nt => `<p class="note-i"><span class="term">${esc(nt.term)}</span><span class="pos">${esc(nt.pos || '')}</span><span class="gloss">${esc(nt.gloss || '')}</span>` +
+      (nt.ex ? `<span class="ex">${esc(nt.ex)}<i>${esc(nt.exZh || '')}</i></span>` : '') + '</p>').join('') + '</div>' : '';
+
+  return `<article class="q" id="q-${q.__sid}-${q.n}" data-n="${q.n}" data-sid="${q.__sid}">
+    <div class="q-top">${head}${parts.join('')}
+      <button class="reveal" aria-expanded="false" aria-controls="body-${q.n}">看詳解</button>
+    </div>
+    <div class="body" id="body-${q.n}">
+      ${ans}${q.translation ? `<p class="zh">${esc(q.translation)}</p>` : ''}${expl}${why}${evid}${sample}${notes}
+    </div>
+  </article>`;
+}
+
+document.getElementById('main').innerHTML = EXAM.sections.map((s, i) => `
+  <section class="sec" id="sec-${s.id}">
+    <div class="sec-head">
+      <span class="sec-num">${String(i+1).padStart(2,'0')}</span>
+      <h2 class="sec-label">${esc(s.label)}</h2>
+      <span class="sec-score">${esc(s.score || '')}</span>
+    </div>
+    ${s.instruction ? `<p class="sec-inst">${esc(s.instruction)}</p>` : ''}
+    ${s.bank ? `<div class="bank${s.bankWide ? ' wide' : ''}">${Object.keys(s.bank).map(k =>
+      `<div class="bank-i" data-bank="${k}"><span>(${k})</span>${esc(s.bank[k])}</div>`).join('')}</div>` : ''}
+    ${s.groups.map((g, gi) => (g.passage ? renderPassage(g, gi, s.id) : '') + g.questions.map(renderQ).join('')).join('')}
+  </section>`).join('');
+
+const items = [];
+allQ.forEach(q => (q.notes || []).forEach(nt => items.push({ ...nt, n: q.n, sid: q.__sid })));
+document.getElementById('side').innerHTML = `
+  <p class="side-h">Notes</p>
+  <p class="side-t">本卷重點 ${items.length} 則</p>
+  <ul class="card-list">${items.map(nt => `
+    <li class="card-item"><a href="#q-${nt.sid}-${nt.n}">
+      <span class="jump">第 ${nt.n} 題</span>
+      <span class="term">${esc(nt.term)}</span><span class="pos">${esc(nt.pos || '')}</span>
+      <div class="gloss">${esc(nt.gloss || '')}</div>
+    </a></li>`).join('')}</ul>
+  <p class="side-note">點任一則可跳到出處題目。用瀏覽器列印（Ctrl／⌘ + P）會自動展開全部詳解與中譯，可直接印成講義。</p>`;
+
+document.getElementById('foot').textContent = `共 ${allQ.length} 題 · ${EXAM.footer}`;
+
+function setOpen(card, open) {
+  card.classList.toggle('open', open);
+  const btn = card.querySelector('.reveal');
+  btn.setAttribute('aria-expanded', open);
+  btn.firstChild.nodeValue = open ? '收合詳解' : '看詳解';
+  const n = card.dataset.n;
+  const sec = card.closest('.sec') || document;
+  card.querySelectorAll('.hl').forEach(h => h.classList.toggle('on', open));
+  const ev = sec.querySelector(`[data-ev="${n}"]`);
+  if (ev) ev.classList.toggle('on', open);
+  const q = findQ(n, card.dataset.sid);
+  if (q && q.answer && q.answerText) {
+    const bi = sec.querySelector(`[data-bank="${q.answer}"]`);
+    if (bi) bi.classList.toggle('used', open);
+  }
+  const bl = sec.querySelector(`[data-blank="${n}"]`);
+  if (bl) {
+    if (open) {
+      bl.classList.add('filled');
+      bl.innerHTML = `<sup>${n}</sup><span class="hl">${esc(wordOf(q))}</span>`;
+      requestAnimationFrame(() => bl.querySelector('.hl').classList.add('on'));
+    } else {
+      bl.classList.remove('filled');
+      bl.textContent = n;
+    }
+  }
+}
+document.addEventListener('click', e => {
+  const rv = e.target.closest('.reveal');
+  if (rv) { const c = rv.closest('.q'); setOpen(c, !c.classList.contains('open')); return; }
+  const zb = e.target.closest('.zhbtn');
+  if (zb) { zb.classList.toggle('on'); document.getElementById('zh-' + zb.dataset.zh).classList.toggle('on'); return; }
+  const bl = e.target.closest('.blank');
+  if (bl) {
+    const n = bl.dataset.blank;
+    const sec = bl.closest('.sec');
+    const c = (sec && sec.querySelector('.q[data-n="' + n + '"]'))
+           || document.querySelector('.q[data-n="' + n + '"]');
+    if (!c) return;
+    if (!c.classList.contains('open')) setOpen(c, true);
+    c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+toggleAll.addEventListener('click', () => {
+  const open = toggleAll.textContent === '全部展開';
+  document.querySelectorAll('.q').forEach(c => setOpen(c, open));
+  toggleAll.textContent = open ? '全部收合' : '全部展開';
+});
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('.q').forEach(c => setOpen(c, true));
+  document.querySelectorAll('.zhbox').forEach(b => b.classList.add('on'));
+  toggleAll.textContent = '全部收合';
+});
+</script>
+</body>
+</html>
